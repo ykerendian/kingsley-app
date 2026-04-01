@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kingsley Living">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b4d35">
+<meta name="description" content="Kingsley Senior Living — Your home, connected.">
+<title>Kingsley Senior Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════
+   DESIGN TOKENS — Kingsley Premium Green
+══════════════════════════════════════════ */
+:root {
+  --forest:    #1b4d35;
+  --forest-dk: #122e21;
+  --forest-md: #2d6b4a;
+  --forest-lt: #3d8b61;
+  --sage:      #e8f2ec;
+  --sage-dk:   #c8dfd0;
+  --amber:     #c49a2a;
+  --amber-lt:  #fdf6e3;
+  --cream:     #faf9f6;
+  --white:     #ffffff;
+  --ink:       #191917;
+  --ink-md:    #4a4a45;
+  --ink-lt:    #8a8980;
+  --border:    rgba(0,0,0,0.09);
+  --border-lt: rgba(0,0,0,0.05);
+  --red:       #d63031;
+  --orange:    #e17055;
+  --blue:      #2d6fa3;
+
+  --r-xl:  20px;
+  --r-lg:  14px;
+  --r-md:  10px;
+  --r-sm:  7px;
+
+  --shadow-sm: 0 1px 6px rgba(0,0,0,0.06);
+  --shadow-md: 0 3px 16px rgba(0,0,0,0.09);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+
+  --font-sans:  'DM Sans', system-ui, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+
+  --nav-h: 72px;
+  --top-h: 58px;
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Text scale — overridden by JS */
+  --fs-xs:   0.72rem;
+  --fs-sm:   0.84rem;
+  --fs-base: 1rem;
+  --fs-md:   1.1rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  1.875rem;
+}
+html.sz-lg  { font-size: 18px; }
+html.sz-xl  { font-size: 22px; }
+
+/* ── RESET ── */
+*,*::before,*::after { box-sizing: border-box; margin:0; padding:0; }
+html { -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; overscroll-behavior:none; }
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--ink);
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: manipulation;
+  min-height: 100vh;
+}
+input, select, textarea { font-size: 16px !important; }
+button { cursor: pointer; font-family: var(--font-sans); }
+img { display: block; max-width: 100%; }
+
+/* ══════════════════════════════════════════
+   LAYOUT SHELL
+══════════════════════════════════════════ */
+#shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* Fixed top bar */
+#topbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: var(--forest);
+  height: calc(var(--top-h) + var(--safe-top));
+  padding-top: var(--safe-top);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 18px; padding-right: 14px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.08);
+}
+#topbar.show { display: flex; }
+
+.tb-brand { display: flex; align-items: center; gap: 10px; }
+.tb-brand-icon {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.tb-brand-name { font-family: var(--font-serif); font-size: var(--fs-md); color: white; line-height: 1; }
+.tb-brand-sub  { font-size: var(--fs-xs); color: rgba(255,255,255,0.65); margin-top: 1px; }
+.tb-right { display: flex; align-items: center; gap: 8px; }
+.tb-back-btn {
+  display: none;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 20px;
+}
+.tb-back-btn.show { display: flex; align-items: center; gap: 4px; }
+.tb-user-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.tb-user-btn:active { opacity: 0.8; }
+
+/* Fixed bottom nav */
+#bottomnav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  z-index: 200;
+  display: none;
+  background: var(--white);
+  border-top: 1px solid var(--border-lt);
+  padding-bottom: var(--safe-bottom);
+  box-shadow: 0 -2px 20px rgba(0,0,0,0.06);
+}
+#bottomnav.show { display: flex; }
+.bnav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px;
+  padding: 10px 4px 6px;
+  border: none; background: none;
+  transition: opacity 0.15s;
+  -webkit-user-select: none; user-select: none;
+  min-height: 58px;
+}
+.bnav-item:active { opacity: 0.7; }
+.bnav-icon {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+}
+.bnav-item.active .bnav-icon { transform: scale(1.15); }
+.bnav-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--ink-lt);
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+.bnav-item.active .bnav-label { color: var(--forest); }
+
+/* Scrollable content */
+.scroll-view {
+  padding-top: calc(var(--top-h) + var(--safe-top) + 16px);
+  padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 20px);
+  padding-left: 16px;
+  padding-right: 16px;
+  min-height: 100vh;
+}
+.scroll-view.no-top { padding-top: 0; }
+
+/* ══════════════════════════════════════════
+   SCREENS
+══════════════════════════════════════════ */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── LOGIN ── */
+#screen-login {
+  position: fixed; inset: 0;
+  z-index: 300;
+  background: var(--forest);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 32px) 24px calc(var(--safe-bottom) + 32px);
+  overflow-y: auto;
+}
+#screen-login.active { display: flex; }
+#screen-login::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+#screen-login::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(196,154,42,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.login-hero {
+  text-align: center;
+  margin-bottom: 32px;
+  position: relative; z-index: 1;
+}
+.login-logo-wrap {
+  width: 80px; height: 80px;
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.22);
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px;
+  margin: 0 auto 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+}
+.login-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.login-addr {
+  font-size: var(--fs-sm);
+  color: rgba(255,255,255,0.6);
+}
+
+.login-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 28px 22px;
+  width: 100%;
+  max-width: 400px;
+  position: relative; z-index: 1;
+  box-shadow: var(--shadow-lg);
+}
+
+.tab-bar {
+  display: flex;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 22px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 9px;
+  border-radius: 7px;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  border: none;
+  background: none;
+  color: var(--ink-lt);
+  transition: all 0.2s;
+}
+.tab-btn.active { background: white; color: var(--forest); box-shadow: 0 1px 5px rgba(0,0,0,0.1); }
+
+.field { margin-bottom: 14px; }
+.field-label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ink-md);
+  margin-bottom: 6px;
+}
+.field-input, .field-select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  color: var(--ink);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.18s, background 0.18s;
+  -webkit-appearance: none;
+}
+.field-input:focus, .field-select:focus { border-color: var(--forest); background: white; }
+.field-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234a4a45' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: calc(100% - 14px) 50%; padding-right: 36px; }
+
+.primary-btn {
+  width: 100%;
+  background: var(--forest);
+  color: white;
+  border: none;
+  border-radius: var(--r-md);
+  padding: 15px;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-top: 6px;
+  transition: background 0.15s, transform 0.1s;
+}
+.primary-btn:active { background: var(--forest-dk); transform: scale(0.99); }
+
+.error-box {
+  background: #fef2f2;
+  color: var(--red);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: var(--fs-sm);
+  margin-bottom: 12px;
+  display: none;
+  border: 1px solid rgba(214,48,49,0.2);
+}
+.login-hint { font-size: var(--fs-sm); color: var(--ink-lt); text-align: center; margin-top: 14px; }
+
+/* ── HOME ── */
+.home-hero {
+  background: var(--forest);
+  border-radius: var(--r-xl);
+  padding: 20px 20px 18px;
+  color: white;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.home-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: 40%;
+  width: 100px; height: 100px;
+  background: rgba(196,154,42,0.1);
+  border-radius: 50%;
+}
+.hero-greeting {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  position: relative; z-index: 1;
+}
+.hero-date {
+  font-size: var(--fs-sm);
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+  position: relative; z-index: 1;
+}
+.hero-weather {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 14px;
+  position: relative; z-index: 1;
+}
+.weather-temp {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1;
+}
+.weather-cond { font-size: var(--fs-xs); opacity: 0.75; margin-top: 3px; }
+.hero-unit-badge {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  color: var(--ink);
+  margin-bottom: 12px;
+  margin-top: 4px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.home-tile {
+  background: var(--white);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  padding: 16px 12px 14px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s, box-shadow 0.12s;
+  -webkit-user-select: none; user-select: none;
+}
+.home-tile:active { transform: scale(0.96); box-shadow: none; }
+.home-tile.wide { grid-column: span 2; flex-direction: row; justify-content: flex-start; padding: 14px 16px; gap: 14px; }
+.tile-icon {
+  width: 48px; height: 48px;
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.ic-green  { background: var(--sage); }
+.ic-gold   { background: var(--amber-lt); }
+.ic-blue   { background: #e8f0fc; }
+.ic-pink   { background: #fce8e8; }
+.ic-orange { background: #fff0e8; }
+.tile-label { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.tile-sub   { font-size: var(--fs-xs); color: var(--ink-lt); }
+
+/* Today events */
+.event-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  border-left: 3px solid var(--forest);
+  padding: 12px 15px;
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-sm);
+}
+.event-time { font-size: var(--fs-xs); font-weight: 700; color: var(--forest); min-width: 52px; padding-top: 2px; white-space: nowrap; }
+.event-name { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.event-loc  { font-size: var(--fs-xs); color: var(--ink-lt); margin-top: 2px; }
+
+/* ── SHUTTLE ── */
+.map-block {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border-lt);
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.map-label {
+  background: var(--sage);
+  padding: 10px 14px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--forest-md);
+  border-bottom: 1px solid rgba(26,77,53,0.12);
+  display: flex; align-items: center; gap: 6px;
+}
+.map-body {
+  height: 148px;
+  background: linear-gradient(140deg, #e8f2ec 0%, #d5e8da 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; font-size: var(--fs-sm); color: var(--forest-md); font-weight: 600;
+}
+
+.shuttle-route {
+  background: var(--white);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  padding: 15px 16px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: var(--shadow-sm);
+  -webkit-user-select: none; user-select: none;
+}
+.route-icon {
+  width: 50px; height: 50px;
+  background: var(--sage);
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.route-info { flex: 1; min-width: 0; }
+.route-name { font-size: var(--fs-base); font-weight: 700; color: var(--ink); }
+.route-detail { font-size: var(--fs-xs); color: var(--ink-lt); margin-top: 3px; }
+.route-seats { font-size: var(--fs-xs); color: var(--forest-md); font-weight: 700; margin-top: 4px; }
+.book-btn {
+  background: var(--forest);
+  color: white;
+  border: none;
+  border-radius: var(--r-md);
+  padding: 9px 15px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background 0.15s, transform 0.1s;
+}
+.book-btn:active { transform: scale(0.96); }
+.book-btn.booked {
+  background: var(--sage-dk);
+  color: var(--forest);
+}
+
+/* My bookings */
+.booking-card {
+  background: var(--white);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-lg);
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.booking-name { font-size: var(--fs-sm); font-weight: 700; }
+.booking-time { font-size: var(--fs-xs); color: var(--ink-lt); margin-top: 2px; }
+.cancel-btn {
+  background: none;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  border-radius: var(--r-sm);
+  padding: 6px 12px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.cancel-btn:active { background: #fef2f2; }
+
+/* ── DINING ── */
+.filter-row {
+  display: flex; gap: 8px;
+  overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px;
+  scrollbar-width: none;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-pill {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink-md);
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+}
+.filter-pill.active { background: var(--forest); color: white; border-color: var(--forest); }
+
+.rest-card {
+  background: var(--white);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.12s;
+  -webkit-user-select: none; user-select: none;
+}
+.rest-card:active { transform: scale(0.98); }
+.rest-banner {
+  height: 72px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  position: relative;
+}
+.rest-dist {
+  position: absolute; right: 10px; top: 10px;
+  background: rgba(0,0,0,0.5);
+  color: white; font-size: var(--fs-xs); font-weight: 700;
+  padding: 3px 8px; border-radius: 10px;
+}
+.rest-body { padding: 12px 14px; }
+.rest-name { font-size: var(--fs-md); font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.rest-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rest-rating { font-size: var(--fs-sm); font-weight: 700; color: var(--amber); }
+.rest-reviews { font-size: var(--fs-xs); color: var(--ink-lt); }
+.rest-hours { font-size: var(--fs-xs); color: var(--forest-md); font-weight: 600; }
+.rest-price { font-size: var(--fs-xs); color: var(--ink-lt); }
+.tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tag {
+  background: var(--sage);
+  color: var(--forest-md);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* ── CALENDAR ── */
+.cal-nav {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.cal-month { font-family: var(--font-serif); font-size: var(--fs-md); }
+.cal-arrow {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 4px 10px;
+  font-size: var(--fs-sm); color: var(--ink); cursor: pointer;
+}
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; margin-bottom: 12px; }
+.cal-dh { font-size: var(--fs-xs); color: var(--ink-lt); font-weight: 700; text-align: center; padding: 4px 0; }
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: var(--fs-sm); font-weight: 500;
+  cursor: pointer; color: var(--ink); transition: background 0.12s;
+}
+.cal-day.today { background: var(--forest); color: white; font-weight: 700; }
+.cal-day.has-ev { background: var(--sage); color: var(--forest); font-weight: 700; }
+.cal-day.selected { outline: 2px solid var(--forest); outline-offset: 2px; }
+.cal-day.empty { visibility: hidden; pointer-events: none; }
+
+.cal-events-list .event-card { border-radius: var(--r-lg); }
+.no-events { text-align: center; padding: 32px; color: var(--ink-lt); font-size: var(--fs-sm); }
+
+/* ── HOUSEKEEPING ── */
+.status-bar {
+  background: var(--sage);
+  border: 1px solid rgba(26,77,53,0.15);
+  border-radius: var(--r-xl);
+  padding: 15px 16px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+}
+.status-ic { font-size: 28px; }
+.status-label { font-size: var(--fs-base); font-weight: 700; color: var(--forest); }
+.status-sub { font-size: var(--fs-xs); color: var(--forest-md); margin-top: 2px; }
+
+.option-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-user-select: none; user-select: none;
+}
+.option-card.selected { border-color: var(--forest); background: #f0faf5; }
+.opt-icon { font-size: 24px; flex-shrink: 0; }
+.opt-body { flex: 1; min-width: 0; }
+.opt-name { font-size: var(--fs-base); font-weight: 700; color: var(--ink); }
+.opt-desc { font-size: var(--fs-xs); color: var(--ink-lt); margin-top: 2px; }
+.check-ring {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: var(--fs-xs); color: transparent;
+  transition: all 0.15s;
+}
+.option-card.selected .check-ring {
+  background: var(--forest); border-color: var(--forest); color: white;
+}
+
+.notes-field {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  resize: none;
+  background: var(--white);
+  color: var(--ink);
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.18s;
+}
+.notes-field:focus { border-color: var(--forest); }
+
+.big-btn {
+  width: 100%;
+  background: var(--forest);
+  color: white;
+  border: none;
+  border-radius: var(--r-xl);
+  padding: 16px;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: background 0.15s, transform 0.1s;
+  margin-bottom: 10px;
+}
+.big-btn:active { transform: scale(0.99); background: var(--forest-dk); }
+.big-btn.outline {
+  background: transparent;
+  color: var(--forest);
+  border: 2px solid var(--forest);
+}
+.big-btn.danger {
+  background: transparent;
+  color: var(--red);
+  border: 2px solid var(--red);
+}
+
+/* ── MAINTENANCE ── */
+.maint-cat {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 10px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-user-select: none; user-select: none;
+}
+.maint-cat.selected { border-color: var(--forest); background: #f0faf5; }
+.maint-cat-icon {
+  width: 44px; height: 44px;
+  background: var(--cream);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.maint-cat-name { font-size: var(--fs-base); font-weight: 700; color: var(--ink); }
+.maint-cat-desc { font-size: var(--fs-xs); color: var(--ink-lt); margin-top: 2px; }
+
+.urgency-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.urgency-btn {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  background: none;
+  padding: 10px 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink-lt);
+  transition: all 0.15s;
+}
+.urgency-btn.sel-normal { background: var(--sage); color: var(--forest); border-color: var(--forest); }
+.urgency-btn.sel-urgent { background: #fef3e2; color: #b45309; border-color: #f59e0b; }
+.urgency-btn.sel-emergency { background: #fee2e2; color: var(--red); border-color: var(--red); }
+
+.photo-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--r-xl);
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 14px;
+  background: var(--white);
+  transition: border-color 0.15s, background 0.15s;
+}
+.photo-zone.has-photo { border-color: var(--forest); background: var(--sage); }
+.photo-zone input { display: none; }
+.photo-preview { width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; margin-top: 10px; display: none; }
+.photo-icon { font-size: 28px; margin-bottom: 6px; }
+.photo-hint { font-size: var(--fs-sm); color: var(--ink-lt); font-weight: 500; }
+
+/* ── SETTINGS ── */
+.settings-group {
+  background: var(--white);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.settings-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border-lt);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-row:active { background: var(--cream); }
+.settings-row-icon { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+.settings-row-body { flex: 1; }
+.settings-row-label { font-size: var(--fs-base); font-weight: 600; color: var(--ink); }
+.settings-row-sub { font-size: var(--fs-xs); color: var(--ink-lt); margin-top: 2px; }
+.settings-row-right { font-size: var(--fs-sm); color: var(--ink-lt); flex-shrink: 0; }
+.settings-check { color: var(--forest); font-size: 16px; }
+
+.text-size-opts { display: flex; gap: 8px; padding: 12px 16px; }
+.sz-btn {
+  flex: 1; border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  background: none; cursor: pointer;
+  font-family: var(--font-sans);
+  padding: 10px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: all 0.15s;
+}
+.sz-btn.active { background: var(--sage); border-color: var(--forest); }
+.sz-btn.active .sz-letter { color: var(--forest); }
+.sz-btn.active .sz-name { color: var(--forest); }
+.sz-letter { font-weight: 800; color: var(--ink-md); line-height: 1; }
+.sz-name { font-size: var(--fs-xs); color: var(--ink-lt); font-weight: 600; }
+
+.profile-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-lt);
+}
+.profile-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--sage);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.profile-name { font-size: var(--fs-md); font-weight: 700; }
+.profile-unit { font-size: var(--fs-sm); color: var(--ink-lt); margin-top: 2px; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  z-index: 400;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: flex-end;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-sheet {
+  background: var(--white);
+  border-radius: 20px 20px 0 0;
+  padding: 0;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.28s cubic-bezier(.16,1,.3,1);
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(var(--safe-bottom) + 20px);
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle-bar {
+  width: 36px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+.modal-body { padding: 16px 20px 0; }
+.modal-title { font-family: var(--font-serif); font-size: var(--fs-xl); margin-bottom: 4px; }
+.modal-sub { font-size: var(--fs-sm); color: var(--ink-lt); margin-bottom: 16px; }
+.menu-sec-title { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--ink-lt); margin-bottom: 8px; }
+.menu-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid var(--border-lt); gap: 12px;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item-name { font-size: var(--fs-sm); font-weight: 700; }
+.menu-item-desc { font-size: var(--fs-xs); color: var(--ink-lt); margin-top: 2px; }
+.menu-item-price { font-size: var(--fs-sm); font-weight: 700; color: var(--forest); white-space: nowrap; }
+.directions-btn {
+  width: 100%; background: var(--forest); color: white;
+  border: none; border-radius: var(--r-md);
+  padding: 14px; font-family: var(--font-sans);
+  font-size: var(--fs-md); font-weight: 700;
+  margin-top: 14px; transition: background 0.15s;
+}
+.close-sheet-btn {
+  width: 100%; background: var(--cream);
+  border: 1px solid var(--border); color: var(--ink-md);
+  border-radius: var(--r-md);
+  padding: 12px; font-family: var(--font-sans);
+  font-size: var(--fs-base); font-weight: 600;
+  margin-top: 8px;
+}
+
+/* ── TOAST ── */
+#toast {
+  position: fixed;
+  bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--forest-dk);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  z-index: 500;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 88%;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border-lt); margin: 16px 0; }
+.section-sub { font-size: var(--fs-sm); color: var(--ink-lt); margin-bottom: 14px; margin-top: -8px; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 40px 20px; color: var(--ink-lt); }
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-text { font-size: var(--fs-base); font-weight: 600; }
+.empty-sub  { font-size: var(--fs-sm); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div id="shell">
+
+  <!-- ─── TOP BAR ─── -->
+  <header id="topbar">
+    <div class="tb-brand">
+      <div class="tb-brand-icon">🏡</div>
+      <div>
+        <div class="tb-brand-name" id="tb-title">Kingsley Living</div>
+        <div class="tb-brand-sub" id="tb-sub">926 S Kingsley Dr</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-back-btn" id="tb-back" onclick="showScreen('home')">← Home</button>
+      <button class="tb-user-btn" onclick="doLogout()" id="tb-signout">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- ─── SCREENS ─── -->
+  <main id="screens">
+
+    <!-- ══════ LOGIN ══════ -->
+    <div class="screen active" id="screen-login">
+      <div class="login-hero">
+        <div class="login-logo-wrap">🏡</div>
+        <h1 class="login-title">Kingsley<br>Senior Living</h1>
+        <p class="login-addr">926 S Kingsley Dr · Los Angeles, CA 90006</p>
+      </div>
+      <div class="login-card">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+          <button class="tab-btn"        id="tab-reg"   onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Sign In -->
+        <div id="form-login">
+          <div class="error-box" id="login-err">Incorrect username or password.</div>
+          <div class="field">
+            <label class="field-label">Username</label>
+            <input class="field-input" id="li-user" type="text" placeholder="your username" autocomplete="username">
+          </div>
+          <div class="field">
+            <label class="field-label">Password</label>
+            <input class="field-input" id="li-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button class="primary-btn" onclick="doLogin()">Sign In</button>
+          <p class="login-hint">Demo: <strong>demo</strong> / <strong>demo123</strong></p>
+        </div>
+
+        <!-- Register -->
+        <div id="form-reg" style="display:none;">
+          <div class="error-box" id="reg-err">Please fill in all fields.</div>
+          <div class="field">
+            <label class="field-label">Full Name</label>
+            <input class="field-input" id="reg-name" type="text" placeholder="e.g. Margaret Johnson">
+          </div>
+          <div class="field">
+            <label class="field-label">Unit Number</label>
+            <select class="field-select" id="reg-unit"></select>
+          </div>
+          <div class="field">
+            <label class="field-label">Username</label>
+            <input class="field-input" id="reg-user" type="text" placeholder="choose a username">
+          </div>
+          <div class="field">
+            <label class="field-label">Password</label>
+            <input class="field-input" id="reg-pass" type="password" placeholder="at least 6 characters">
+          </div>
+          <button class="primary-btn" onclick="doRegister()">Create Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ HOME ══════ -->
+    <div class="screen" id="screen-home">
+      <div class="scroll-view">
+        <div class="home-hero">
+          <div id="hero-greeting" class="hero-greeting">Good morning!</div>
+          <div id="hero-date" class="hero-date">Loading…</div>
+          <div class="hero-weather">
+            <div>
+              <div class="weather-temp" id="weather-temp">—°</div>
+              <div class="weather-cond" id="weather-cond">Loading weather</div>
+            </div>
+            <div class="hero-unit-badge" id="hero-unit">Unit —</div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-tile" onclick="showScreen('shuttle')">
+            <div class="tile-icon ic-green">🚌</div>
+            <div class="tile-label" data-i18n="nav_shuttle">Shuttle</div>
+            <div class="tile-sub" data-i18n="tile_shuttle">Book a ride</div>
+          </div>
+          <div class="home-tile" onclick="showScreen('dining')">
+            <div class="tile-icon ic-gold">🍽️</div>
+            <div class="tile-label" data-i18n="nav_dining">Dining</div>
+            <div class="tile-sub" data-i18n="tile_dining">Nearby spots</div>
+          </div>
+          <div class="home-tile" onclick="showScreen('calendar')">
+            <div class="tile-icon ic-blue">📅</div>
+            <div class="tile-label" data-i18n="nav_calendar">Activities</div>
+            <div class="tile-sub" data-i18n="tile_calendar">Community calendar</div>
+          </div>
+          <div class="home-tile" onclick="showScreen('housekeeping')">
+            <div class="tile-icon ic-pink">🧹</div>
+            <div class="tile-label" data-i18n="nav_housekeeping">Housekeeping</div>
+            <div class="tile-sub" data-i18n="tile_housekeeping">Request service</div>
+          </div>
+          <div class="home-tile wide" onclick="showScreen('maintenance')">
+            <div class="tile-icon ic-orange">🔧</div>
+            <div>
+              <div class="tile-label" data-i18n="nav_maintenance">Maintenance</div>
+              <div class="tile-sub" data-i18n="tile_maintenance">Report an issue in your unit</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title" data-i18n="today_highlights">Today's Highlights</div>
+        <div id="today-events"></div>
+      </div>
+    </div>
+
+    <!-- ══════ SHUTTLE ══════ -->
+    <div class="screen" id="screen-shuttle">
+      <div class="scroll-view">
+        <div class="map-block">
+          <div class="map-label">📍 3-mile service radius from Kingsley</div>
+          <div class="map-body">
+            <span style="font-size:36px;">🗺️</span>
+            <span>Koreatown · Mid-Wilshire · Westlake</span>
+            <span style="color:var(--ink-lt);font-size:var(--fs-xs);font-weight:400;">All rides depart from front entrance</span>
+          </div>
+        </div>
+
+        <div class="section-title" data-i18n="shuttle_available">Available Today</div>
+        <div id="shuttle-routes"></div>
+
+        <div class="divider"></div>
+        <div class="section-title" data-i18n="my_bookings">My Bookings</div>
+        <div id="my-bookings"></div>
+      </div>
+    </div>
+
+    <!-- ══════ DINING ══════ -->
+    <div class="screen" id="screen-dining">
+      <div class="scroll-view">
+        <div class="filter-row" id="dining-filters"></div>
+        <div id="dining-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════ CALENDAR ══════ -->
+    <div class="screen" id="screen-calendar">
+      <div class="scroll-view">
+        <div class="cal-nav">
+          <button class="cal-arrow" onclick="calMove(-1)">‹</button>
+          <div class="cal-month" id="cal-month-title"></div>
+          <button class="cal-arrow" onclick="calMove(1)">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="section-title" id="cal-day-label"></div>
+        <div class="cal-events-list" id="cal-events-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════ HOUSEKEEPING ══════ -->
+    <div class="screen" id="screen-housekeeping">
+      <div class="scroll-view">
+        <div class="status-bar">
+          <div class="status-ic">🧹</div>
+          <div>
+            <div class="status-label" data-i18n="hk_scheduled">Next Cleaning Scheduled</div>
+            <div class="status-sub" id="hk-next-date">Thursday, April 3 — Standard Service</div>
+          </div>
+        </div>
+
+        <div class="section-title" data-i18n="hk_request">Request Service</div>
+        <p class="section-sub" data-i18n="hk_sub">Select the type of cleaning you need</p>
+
+        <div class="option-card" onclick="selectHKOpt(this,'standard')">
+          <div class="opt-icon">🏠</div>
+          <div class="opt-body">
+            <div class="opt-name" data-i18n="hk_standard">Standard Cleaning</div>
+            <div class="opt-desc" data-i18n="hk_standard_desc">Vacuuming, dusting, bathroom, kitchen surfaces</div>
+          </div>
+          <div class="check-ring">✓</div>
+        </div>
+        <div class="option-card" onclick="selectHKOpt(this,'deep')">
+          <div class="opt-icon">✨</div>
+          <div class="opt-body">
+            <div class="opt-name" data-i18n="hk_deep">Deep Clean</div>
+            <div class="opt-desc" data-i18n="hk_deep_desc">Everything in Standard + inside appliances, baseboards</div>
+          </div>
+          <div class="check-ring">✓</div>
+        </div>
+        <div class="option-card" onclick="selectHKOpt(this,'linen')">
+          <div class="opt-icon">🛏️</div>
+          <div class="opt-body">
+            <div class="opt-name" data-i18n="hk_linen">Linen Change</div>
+            <div class="opt-desc" data-i18n="hk_linen_desc">Fresh sheets, pillowcases, duvet covers</div>
+          </div>
+          <div class="check-ring">✓</div>
+        </div>
+        <div class="option-card" onclick="selectHKOpt(this,'towels')">
+          <div class="opt-icon">🪣</div>
+          <div class="opt-body">
+            <div class="opt-name" data-i18n="hk_towels">Towel Refresh</div>
+            <div class="opt-desc" data-i18n="hk_towels_desc">Fresh bath and hand towels, washcloths</div>
+          </div>
+          <div class="check-ring">✓</div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-title" data-i18n="hk_notes_title">Additional Notes</div>
+        <textarea class="notes-field" id="hk-notes" rows="3" placeholder="e.g. Please avoid the bedroom after 2pm…"></textarea>
+        <button class="big-btn" onclick="submitHK()" data-i18n="submit_request">Submit Request</button>
+      </div>
+    </div>
+
+    <!-- ══════ MAINTENANCE ══════ -->
+    <div class="screen" id="screen-maintenance">
+      <div class="scroll-view">
+        <div class="section-title" data-i18n="maint_issue">What's the issue?</div>
+        <p class="section-sub" data-i18n="maint_sub">Select the category that best describes your problem</p>
+        <div id="maint-categories"></div>
+
+        <div class="divider"></div>
+        <div class="section-title" data-i18n="maint_urgency">Urgency Level</div>
+        <div class="urgency-row">
+          <button class="urgency-btn" id="urg-normal"    onclick="selectUrgency('normal')">🟢 Normal</button>
+          <button class="urgency-btn" id="urg-urgent"    onclick="selectUrgency('urgent')">🟡 Urgent</button>
+          <button class="urgency-btn" id="urg-emergency" onclick="selectUrgency('emergency')">🔴 Emergency</button>
+        </div>
+
+        <div class="section-title" data-i18n="maint_describe">Describe the Problem</div>
+        <textarea class="notes-field" id="maint-notes" rows="3" placeholder="Please describe the issue in detail…"></textarea>
+
+        <div class="section-title" data-i18n="maint_photo">Attach a Photo (Optional)</div>
+        <div class="photo-zone" id="photo-zone" onclick="document.getElementById('photo-file').click()">
+          <input type="file" id="photo-file" accept="image/*" onchange="handlePhoto(event)">
+          <div class="photo-icon" id="photo-icon">📷</div>
+          <div class="photo-hint" id="photo-hint">Tap to attach a photo</div>
+          <img class="photo-preview" id="photo-preview" alt="Photo preview">
+        </div>
+
+        <button class="big-btn" onclick="submitMaintenance()" data-i18n="submit_request">Submit Request</button>
+      </div>
+    </div>
+
+    <!-- ══════ SETTINGS ══════ -->
+    <div class="screen" id="screen-settings">
+      <div class="scroll-view">
+
+        <!-- Profile -->
+        <div class="section-title" data-i18n="settings_account">Account</div>
+        <div class="settings-group" style="margin-bottom:20px;">
+          <div class="profile-row">
+            <div class="profile-avatar">👤</div>
+            <div>
+              <div class="profile-name" id="settings-name">—</div>
+              <div class="profile-unit" id="settings-unit">Unit —</div>
+            </div>
+          </div>
+          <div class="settings-row" onclick="doLogout()" style="color:var(--red);">
+            <div class="settings-row-icon">🚪</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label" style="color:var(--red);" data-i18n="sign_out">Sign Out</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Size -->
+        <div class="section-title" data-i18n="settings_textsize">Text Size</div>
+        <div class="settings-group" style="margin-bottom:20px;">
+          <div class="text-size-opts">
+            <button class="sz-btn" id="sz-normal" onclick="setTextSize('normal')">
+              <span class="sz-letter" style="font-size:16px;">A</span>
+              <span class="sz-name" data-i18n="sz_normal">Normal</span>
+            </button>
+            <button class="sz-btn" id="sz-lg" onclick="setTextSize('lg')">
+              <span class="sz-letter" style="font-size:22px;">A</span>
+              <span class="sz-name" data-i18n="sz_large">Large</span>
+            </button>
+            <button class="sz-btn" id="sz-xl" onclick="setTextSize('xl')">
+              <span class="sz-letter" style="font-size:28px;">A</span>
+              <span class="sz-name" data-i18n="sz_xlarge">Extra Large</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div class="section-title" data-i18n="settings_lang">Language</div>
+        <div class="settings-group" style="margin-bottom:20px;">
+          <div class="settings-row" id="lang-en" onclick="setLang('en')">
+            <div class="settings-row-icon">🇺🇸</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">English</div>
+            </div>
+            <div class="settings-row-right settings-check lang-check">✓</div>
+          </div>
+          <div class="settings-row" id="lang-es" onclick="setLang('es')">
+            <div class="settings-row-icon">🇲🇽</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">Español</div>
+              <div class="settings-row-sub">Spanish</div>
+            </div>
+            <div class="settings-row-right settings-check lang-check" style="visibility:hidden;">✓</div>
+          </div>
+          <div class="settings-row" id="lang-ko" onclick="setLang('ko')">
+            <div class="settings-row-icon">🇰🇷</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">한국어</div>
+              <div class="settings-row-sub">Korean</div>
+            </div>
+            <div class="settings-row-right settings-check lang-check" style="visibility:hidden;">✓</div>
+          </div>
+          <div class="settings-row" id="lang-zh" onclick="setLang('zh')">
+            <div class="settings-row-icon">🇨🇳</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">中文</div>
+              <div class="settings-row-sub">Chinese</div>
+            </div>
+            <div class="settings-row-right settings-check lang-check" style="visibility:hidden;">✓</div>
+          </div>
+          <div class="settings-row" id="lang-tl" onclick="setLang('tl')">
+            <div class="settings-row-icon">🇵🇭</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">Filipino</div>
+              <div class="settings-row-sub">Tagalog</div>
+            </div>
+            <div class="settings-row-right settings-check lang-check" style="visibility:hidden;">✓</div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="section-title" data-i18n="settings_about">About</div>
+        <div class="settings-group">
+          <div class="settings-row" style="cursor:default;">
+            <div class="settings-row-icon">🏡</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">Kingsley Senior Living</div>
+              <div class="settings-row-sub">926 S Kingsley Dr · Los Angeles, CA 90006</div>
+            </div>
+          </div>
+          <div class="settings-row" onclick="window.location='tel:+12135550100'">
+            <div class="settings-row-icon">📞</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">Front Desk</div>
+            </div>
+            <div class="settings-row-right" style="color:var(--forest);font-weight:700;">(213) 555-0100</div>
+          </div>
+          <div class="settings-row" onclick="window.location='tel:911'">
+            <div class="settings-row-icon">🚨</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label" style="color:var(--red);">Emergency</div>
+            </div>
+            <div class="settings-row-right" style="color:var(--red);font-weight:700;">911</div>
+          </div>
+          <div class="settings-row" style="cursor:default;">
+            <div class="settings-row-icon">ℹ️</div>
+            <div class="settings-row-body">
+              <div class="settings-row-label">App Version</div>
+            </div>
+            <div class="settings-row-right">2.0.0 MVP</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main><!-- /screens -->
+
+  <!-- ─── BOTTOM NAV ─── -->
+  <nav id="bottomnav">
+    <button class="bnav-item" id="bnav-home"         onclick="showScreen('home')">
+      <div class="bnav-icon">🏠</div>
+      <div class="bnav-label" data-i18n="nav_home">Home</div>
+    </button>
+    <button class="bnav-item" id="bnav-calendar"     onclick="showScreen('calendar')">
+      <div class="bnav-icon">📅</div>
+      <div class="bnav-label" data-i18n="nav_calendar">Calendar</div>
+    </button>
+    <button class="bnav-item" id="bnav-shuttle"      onclick="showScreen('shuttle')">
+      <div class="bnav-icon">🚌</div>
+      <div class="bnav-label" data-i18n="nav_shuttle">Shuttle</div>
+    </button>
+    <button class="bnav-item" id="bnav-dining"       onclick="showScreen('dining')">
+      <div class="bnav-icon">🍽️</div>
+      <div class="bnav-label" data-i18n="nav_dining">Dining</div>
+    </button>
+    <button class="bnav-item" id="bnav-housekeeping" onclick="showScreen('housekeeping')">
+      <div class="bnav-icon">🧹</div>
+      <div class="bnav-label" data-i18n="nav_housekeeping">Housekeeping</div>
+    </button>
+    <button class="bnav-item" id="bnav-settings"     onclick="showScreen('settings')">
+      <div class="bnav-icon">⚙️</div>
+      <div class="bnav-label" data-i18n="nav_settings">Settings</div>
+    </button>
+  </nav>
+
+</div><!-- /shell -->
+
+<!-- ─── RESTAURANT MODAL ─── -->
+<div class="modal-overlay" id="rest-modal" onclick="closeRestModal(event)">
+  <div class="modal-sheet" id="modal-sheet">
+    <div class="modal-handle-bar"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     APPLICATION LOGIC
+══════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ──────────────────────────────────────────
+   STATE STORE — single source of truth
+────────────────────────────────────────── */
+const State = {
+  // Auth
+  currentUser: null,
+  userDB: { demo: { password: 'demo123', name: 'Margaret Johnson', unit: '101' } },
+
+  // Preferences
+  lang: 'en',
+  textSize: 'normal',
+
+  // Shuttle
+  bookings: [], // [{ routeId, routeName, time, date }]
+  selectedRoute: null,
+
+  // Dining
+  diningFilter: 'all',
+
+  // Calendar
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(),
+  calSelectedDay: new Date().getDate(),
+
+  // Housekeeping
+  hkSelected: null,
+
+  // Maintenance
+  maintCat: null,
+  urgency: 'normal',
+};
+
+/* ──────────────────────────────────────────
+   STATIC DATA
+────────────────────────────────────────── */
+const UNITS = Array.from({ length: 136 }, (_, i) => String(i + 101));
+
+const SHUTTLE_ROUTES = [
+  { id: 'r1', icon: '🛒', name: 'H Mart Koreatown', dest: '2825 W Olympic Blvd', detail: 'Departs 9:00 AM · Returns 11:00 AM', seats: 8, time: '9:00 AM' },
+  { id: 'r2', icon: '🅿️', name: 'Paramount Plaza', dest: '657 S Ardmore Ave', detail: 'Departs 8:00 AM · Returns on request', seats: 12, time: '8:00 AM' },
+  { id: 'r3', icon: '🏥', name: 'PIH Health LA', dest: '4867 W Olympic Blvd', detail: 'Departs 10:30 AM · Returns 12:30 PM', seats: 6, time: '10:30 AM' },
+  { id: 'r4', icon: '🏪', name: 'Koreatown Plaza', dest: '928 S Western Ave', detail: 'Departs 1:30 PM · Returns 3:30 PM', seats: 10, time: '1:30 PM' },
+  { id: 'r5', icon: '💊', name: 'CVS Pharmacy', dest: '3600 Wilshire Blvd', detail: 'Departs 2:00 PM · Returns 3:30 PM', seats: 8, time: '2:00 PM' },
+  { id: 'r6', icon: '🌿', name: 'Lark Ellen Park', dest: 'Lark Ellen Ave, Azusa', detail: 'Departs 3:00 PM · Returns 5:00 PM', seats: 10, time: '3:00 PM' },
+];
+
+const RESTAURANTS = [
+  {
+    id: 1, name: 'Sun Nong Dan', emoji: '🍲', bg: '#e8f5ee',
+    category: 'korean', address: '710 S Western Ave', dist: '0.2 mi',
+    rating: 4.4, reviews: 2411, hours: 'Open 24 hours', price: '$$',
+    phone: '(213) 264-3303', tags: ['24 Hours', 'Korean BBQ', 'Hot Pot'],
+    menu: [
+      { section: 'Signature', items: [
+        { name: 'Galbi Jjim', desc: 'Braised short ribs, potatoes, rice cakes', price: '$28' },
+        { name: 'Won Gi Tang', desc: 'Rich beef bone soup', price: '$18' },
+        { name: 'Sundubu Jjigae', desc: 'Soft tofu stew', price: '$16' },
+      ]},
+      { section: 'Sides', items: [
+        { name: 'Steamed White Rice', desc: 'Per person', price: '$2' },
+        { name: 'Banchan', desc: 'Complimentary with meal', price: 'Free' },
+      ]},
+    ],
+  },
+  {
+    id: 2, name: 'Slurpin Ramen Bar', emoji: '🍜', bg: '#fff4f0',
+    category: 'korean', address: '3500 W 8th St', dist: '0.3 mi',
+    rating: 4.5, reviews: 514, hours: 'Open until 1:00 AM', price: '$',
+    phone: '(213) 388-8607', tags: ['Ramen', 'Late Night', 'Valet $3'],
+    menu: [
+      { section: 'Ramen', items: [
+        { name: 'Tonkotsu Ramen', desc: 'Creamy pork bone broth, chashu', price: '$17' },
+        { name: 'Spicy Miso Ramen', desc: 'Rich miso broth with umami oil', price: '$17' },
+        { name: 'Sesame Chicken', desc: 'Light broth, sesame oil', price: '$16' },
+      ]},
+      { section: 'Sides', items: [
+        { name: 'Gyoza (6 pcs)', desc: 'Pan-fried pork dumplings', price: '$9' },
+        { name: 'Takoyaki', desc: 'Octopus balls, bonito flakes', price: '$8' },
+      ]},
+    ],
+  },
+  {
+    id: 3, name: 'Tofu Chon LA', emoji: '🥘', bg: '#f0f4ff',
+    category: 'korean', address: '3526 W 8th St', dist: '0.3 mi',
+    rating: 5.0, reviews: 76, hours: 'Open until 11:30 PM', price: '$$',
+    phone: '(213) 505-9577', tags: ['Top Rated', 'Soon Tofu', 'Vegan Options'],
+    menu: [
+      { section: 'Soon Tofu', items: [
+        { name: 'Classic Sundubu', desc: 'Silken tofu in spicy broth', price: '$14' },
+        { name: 'Seafood Tofu Soup', desc: 'Clams, shrimp, tofu', price: '$16' },
+      ]},
+    ],
+  },
+  {
+    id: 4, name: 'Langer\'s Deli', emoji: '🥪', bg: '#fff8f0',
+    category: 'american', address: '704 S Alvarado St', dist: '0.4 mi',
+    rating: 4.5, reviews: 3200, hours: 'Open 8AM–4PM', price: '$$',
+    phone: '(213) 483-8050', tags: ['LA Institution', 'Pastrami', 'Breakfast'],
+    menu: [
+      { section: 'Classics', items: [
+        { name: '#19 Pastrami', desc: 'Hot pastrami, coleslaw, Swiss, rye', price: '$23' },
+        { name: 'Matzo Ball Soup', desc: 'Clear broth, fluffy matzo ball', price: '$11' },
+        { name: 'Breakfast Plate', desc: 'Eggs any style, toast, hash browns', price: '$14' },
+      ]},
+    ],
+  },
+  {
+    id: 5, name: 'Mariscos 4 Vientos', emoji: '🦐', bg: '#e8f6ff',
+    category: 'mexican', address: '3728 W Pico Blvd', dist: '0.7 mi',
+    rating: 4.6, reviews: 890, hours: 'Open until 10:00 PM', price: '$',
+    phone: '(323) 734-2225', tags: ['Seafood', 'Tacos', 'Ceviche'],
+    menu: [
+      { section: 'Tacos & Tostadas', items: [
+        { name: 'Shrimp Taco', desc: 'Battered shrimp, salsa, cabbage', price: '$4' },
+        { name: 'Fish Tostada', desc: 'Crispy tostada, fish, avocado', price: '$5' },
+        { name: 'Aguachile', desc: 'Raw shrimp, lime, chili', price: '$16' },
+      ]},
+    ],
+  },
+  {
+    id: 6, name: 'Joy Chinese Kitchen', emoji: '🥡', bg: '#fff0f8',
+    category: 'chinese', address: '601 S Vermont Ave', dist: '1.1 mi',
+    rating: 4.3, reviews: 422, hours: 'Open until 9:30 PM', price: '$',
+    phone: '(213) 380-3899', tags: ['Dim Sum', 'Delivery', 'Family Style'],
+    menu: [
+      { section: 'Dim Sum', items: [
+        { name: 'Har Gow (4 pcs)', desc: 'Steamed shrimp dumplings', price: '$7' },
+        { name: 'Char Siu Bao', desc: 'BBQ pork buns (3 pcs)', price: '$6' },
+        { name: 'Cheung Fun', desc: 'Rice noodle rolls, soy sauce', price: '$7' },
+      ]},
+      { section: 'Entrees', items: [
+        { name: 'Beef Chow Fun', desc: 'Wok-fried flat rice noodles', price: '$14' },
+        { name: 'Kung Pao Chicken', desc: 'Peanuts, chili, scallions', price: '$13' },
+      ]},
+    ],
+  },
+];
+
+const EVENTS_DATA = {
+  // key: 'YYYY-M-D' (no zero-pad for month/day)
+  [`${new Date().getFullYear()}-${new Date().getMonth()+1}-${new Date().getDate()}`]: [
+    { time: '10:00 AM', name: 'Morning Yoga', loc: 'Wellness Center · 2nd Floor', cat: 'fitness' },
+    { time: '1:30 PM',  name: 'Shuttle: Koreatown Plaza', loc: 'Front entrance pickup', cat: 'shuttle' },
+    { time: '6:00 PM',  name: 'Movie Night', loc: 'Community Room · B Level', cat: 'social' },
+  ],
+  [`${new Date().getFullYear()}-${new Date().getMonth()+1}-${new Date().getDate()+1}`]: [
+    { time: '9:00 AM',  name: 'Blood Pressure Check', loc: 'Lobby · Nurse Station', cat: 'health' },
+    { time: '2:00 PM',  name: 'Bingo & Refreshments', loc: 'Activity Room', cat: 'social' },
+  ],
+  [`${new Date().getFullYear()}-${new Date().getMonth()+1}-${new Date().getDate()+3}`]: [
+    { time: '11:00 AM', name: 'Guest Speaker: Memory Care', loc: 'Conference Room A', cat: 'health' },
+    { time: '4:00 PM',  name: 'Art & Crafts', loc: 'Sunroom · 3rd Floor', cat: 'social' },
+  ],
+  [`${new Date().getFullYear()}-${new Date().getMonth()+1}-${new Date().getDate()+5}`]: [
+    { time: '9:30 AM',  name: 'Chair Exercise Class', loc: 'Fitness Center', cat: 'fitness' },
+    { time: '7:00 PM',  name: 'Music Night: Jazz Quartet', loc: 'Grand Lounge', cat: 'social' },
+  ],
+};
+
+const MAINT_CATEGORIES = [
+  { id: 'plumbing',   icon: '🚿', name: 'Plumbing', desc: 'Leaks, clogs, drains, toilets, faucets' },
+  { id: 'electrical', icon: '💡', name: 'Electrical', desc: 'Lights, outlets, switches, circuit breakers' },
+  { id: 'hvac',       icon: '❄️', name: 'Heating & A/C', desc: 'Temperature, air flow, thermostat' },
+  { id: 'appliance',  icon: '🍳', name: 'Appliance', desc: 'Stove, refrigerator, dishwasher, microwave' },
+  { id: 'door',       icon: '🚪', name: 'Door / Lock', desc: 'Door not closing, lock issue, key fob' },
+  { id: 'other',      icon: '🔧', name: 'Other', desc: 'Something else not listed above' },
+];
+
+/* ──────────────────────────────────────────
+   i18n
+────────────────────────────────────────── */
+const I18N = {
+  en: {
+    nav_home:'Home', nav_calendar:'Calendar', nav_shuttle:'Shuttle',
+    nav_dining:'Dining', nav_housekeeping:'Housekeeping', nav_maintenance:'Maintenance', nav_settings:'Settings',
+    tile_shuttle:'Book a ride', tile_dining:'Nearby spots', tile_calendar:'Community calendar',
+    tile_housekeeping:'Request service', tile_maintenance:'Report an issue in your unit',
+    today_highlights:"Today's Highlights",
+    shuttle_available:'Available Today', my_bookings:'My Bookings',
+    hk_scheduled:'Next Cleaning Scheduled', hk_request:'Request Service',
+    hk_sub:'Select the type of cleaning you need',
+    hk_standard:'Standard Cleaning', hk_standard_desc:'Vacuuming, dusting, bathroom, kitchen surfaces',
+    hk_deep:'Deep Clean', hk_deep_desc:'Everything in Standard + inside appliances, baseboards',
+    hk_linen:'Linen Change', hk_linen_desc:'Fresh sheets, pillowcases, duvet covers',
+    hk_towels:'Towel Refresh', hk_towels_desc:'Fresh bath and hand towels, washcloths',
+    hk_notes_title:'Additional Notes',
+    maint_issue:"What's the issue?", maint_sub:'Select the category that best describes your problem',
+    maint_urgency:'Urgency Level', maint_describe:'Describe the Problem', maint_photo:'Attach a Photo (Optional)',
+    submit_request:'Submit Request',
+    settings_account:'Account', settings_textsize:'Text Size', settings_lang:'Language', settings_about:'About',
+    sz_normal:'Normal', sz_large:'Large', sz_xlarge:'Extra Large',
+    sign_out:'Sign Out',
+    greeting_morning:'Good morning', greeting_afternoon:'Good afternoon', greeting_evening:'Good evening',
+    toast_booked:'✓ Ride booked!', toast_cancelled:'Booking cancelled', toast_hk:'✓ Housekeeping request submitted!',
+    toast_maint:'✓ Maintenance request submitted!', toast_err_cat:'Please select a category.',
+    toast_err_desc:'Please describe the issue.',
+  },
+  es: {
+    nav_home:'Inicio', nav_calendar:'Calendario', nav_shuttle:'Transporte',
+    nav_dining:'Comida', nav_housekeeping:'Limpieza', nav_maintenance:'Mantenimiento', nav_settings:'Ajustes',
+    tile_shuttle:'Reservar viaje', tile_dining:'Restaurantes', tile_calendar:'Calendario',
+    tile_housekeeping:'Pedir servicio', tile_maintenance:'Reportar problema',
+    today_highlights:'Destacados de Hoy',
+    shuttle_available:'Disponible Hoy', my_bookings:'Mis Reservas',
+    hk_scheduled:'Próxima Limpieza Programada', hk_request:'Solicitar Servicio',
+    hk_sub:'Selecciona el tipo de limpieza',
+    hk_standard:'Limpieza Estándar', hk_standard_desc:'Aspirar, desempolvar, baño, cocina',
+    hk_deep:'Limpieza Profunda', hk_deep_desc:'Todo lo estándar más electrodomésticos, zócalos',
+    hk_linen:'Cambio de Ropa de Cama', hk_linen_desc:'Sábanas, fundas, edredones',
+    hk_towels:'Cambio de Toallas', hk_towels_desc:'Toallas de baño y mano',
+    hk_notes_title:'Notas Adicionales',
+    maint_issue:'¿Cuál es el problema?', maint_sub:'Selecciona la categoría',
+    maint_urgency:'Nivel de Urgencia', maint_describe:'Describe el Problema', maint_photo:'Adjuntar Foto (Opcional)',
+    submit_request:'Enviar Solicitud',
+    settings_account:'Cuenta', settings_textsize:'Tamaño de Texto', settings_lang:'Idioma', settings_about:'Acerca de',
+    sz_normal:'Normal', sz_large:'Grande', sz_xlarge:'Extra Grande',
+    sign_out:'Cerrar Sesión',
+    greeting_morning:'Buenos días', greeting_afternoon:'Buenas tardes', greeting_evening:'Buenas noches',
+    toast_booked:'✓ ¡Viaje reservado!', toast_cancelled:'Reserva cancelada', toast_hk:'✓ ¡Solicitud de limpieza enviada!',
+    toast_maint:'✓ ¡Solicitud enviada!', toast_err_cat:'Por favor selecciona una categoría.',
+    toast_err_desc:'Por favor describe el problema.',
+  },
+  ko: {
+    nav_home:'홈', nav_calendar:'일정', nav_shuttle:'셔틀',
+    nav_dining:'식당', nav_housekeeping:'청소', nav_maintenance:'유지보수', nav_settings:'설정',
+    tile_shuttle:'예약하기', tile_dining:'근처 식당', tile_calendar:'커뮤니티 일정',
+    tile_housekeeping:'서비스 요청', tile_maintenance:'문제 신고',
+    today_highlights:'오늘의 일정',
+    shuttle_available:'오늘 이용 가능', my_bookings:'내 예약',
+    hk_scheduled:'다음 청소 예정일', hk_request:'서비스 요청',
+    hk_sub:'청소 유형을 선택하세요',
+    hk_standard:'일반 청소', hk_standard_desc:'청소기, 먼지 제거, 욕실, 주방',
+    hk_deep:'심층 청소', hk_deep_desc:'가전제품 내부, 걸레받이 포함',
+    hk_linen:'침구 교체', hk_linen_desc:'시트, 베개 커버, 이불 커버',
+    hk_towels:'수건 교체', hk_towels_desc:'욕실 수건 및 손 수건',
+    hk_notes_title:'추가 메모',
+    maint_issue:'무슨 문제인가요?', maint_sub:'가장 잘 맞는 항목을 선택하세요',
+    maint_urgency:'긴급도', maint_describe:'문제 설명', maint_photo:'사진 첨부 (선택)',
+    submit_request:'요청 제출',
+    settings_account:'계정', settings_textsize:'글자 크기', settings_lang:'언어', settings_about:'정보',
+    sz_normal:'보통', sz_large:'크게', sz_xlarge:'매우 크게',
+    sign_out:'로그아웃',
+    greeting_morning:'좋은 아침이에요', greeting_afternoon:'좋은 오후에요', greeting_evening:'좋은 저녁이에요',
+    toast_booked:'✓ 예약 완료!', toast_cancelled:'예약 취소됨', toast_hk:'✓ 청소 요청 완료!',
+    toast_maint:'✓ 요청 완료!', toast_err_cat:'카테고리를 선택해 주세요.', toast_err_desc:'문제를 설명해 주세요.',
+  },
+  zh: {
+    nav_home:'首页', nav_calendar:'日历', nav_shuttle:'班车',
+    nav_dining:'餐厅', nav_housekeeping:'保洁', nav_maintenance:'维修', nav_settings:'设置',
+    tile_shuttle:'预约班车', tile_dining:'附近餐厅', tile_calendar:'社区日历',
+    tile_housekeeping:'申请服务', tile_maintenance:'报告问题',
+    today_highlights:'今日亮点',
+    shuttle_available:'今日班次', my_bookings:'我的预约',
+    hk_scheduled:'下次清洁安排', hk_request:'申请服务',
+    hk_sub:'请选择清洁类型',
+    hk_standard:'标准清洁', hk_standard_desc:'吸尘、除尘、浴室、厨房台面',
+    hk_deep:'深度清洁', hk_deep_desc:'包含标准清洁及电器内部、踢脚线',
+    hk_linen:'更换床上用品', hk_linen_desc:'床单、枕套、被套',
+    hk_towels:'更换毛巾', hk_towels_desc:'浴巾和手巾',
+    hk_notes_title:'附加说明',
+    maint_issue:'问题是什么?', maint_sub:'请选择最能描述问题的类别',
+    maint_urgency:'紧急程度', maint_describe:'描述问题', maint_photo:'添加照片（可选）',
+    submit_request:'提交申请',
+    settings_account:'账户', settings_textsize:'字体大小', settings_lang:'语言', settings_about:'关于',
+    sz_normal:'正常', sz_large:'大', sz_xlarge:'特大',
+    sign_out:'退出登录',
+    greeting_morning:'早上好', greeting_afternoon:'下午好', greeting_evening:'晚上好',
+    toast_booked:'✓ 预约成功！', toast_cancelled:'已取消预约', toast_hk:'✓ 保洁申请已提交！',
+    toast_maint:'✓ 申请已提交！', toast_err_cat:'请选择类别。', toast_err_desc:'请描述问题。',
+  },
+  tl: {
+    nav_home:'Tahanan', nav_calendar:'Kalendaryo', nav_shuttle:'Shuttle',
+    nav_dining:'Kainan', nav_housekeeping:'Paglilinis', nav_maintenance:'Pagkukumpuni', nav_settings:'Mga Setting',
+    tile_shuttle:'Mag-book ng sakay', tile_dining:'Kainan sa malapit', tile_calendar:'Kalendaryo',
+    tile_housekeeping:'Humiling ng serbisyo', tile_maintenance:'Mag-ulat ng problema',
+    today_highlights:'Mga Highlight Ngayon',
+    shuttle_available:'Available Ngayon', my_bookings:'Aking mga Booking',
+    hk_scheduled:'Susunod na Paglilinis', hk_request:'Humiling ng Serbisyo',
+    hk_sub:'Piliin ang uri ng paglilinis',
+    hk_standard:'Karaniwang Paglilinis', hk_standard_desc:'Vacuum, alikabok, banyo, kusina',
+    hk_deep:'Malalim na Paglilinis', hk_deep_desc:'Lahat ng karaniwan + loob ng appliances',
+    hk_linen:'Pagpapalit ng Kama', hk_linen_desc:'Mga bagong kumot at unan',
+    hk_towels:'Pagpapalit ng Tuwalya', hk_towels_desc:'Mga bagong tuwalya sa banyo',
+    hk_notes_title:'Karagdagang Tala',
+    maint_issue:'Ano ang problema?', maint_sub:'Piliin ang kategorya',
+    maint_urgency:'Antas ng Pangangailangan', maint_describe:'Ilarawan ang Problema', maint_photo:'Mag-attach ng Larawan (Opsyonal)',
+    submit_request:'Isumite ang Kahilingan',
+    settings_account:'Account', settings_textsize:'Laki ng Teksto', settings_lang:'Wika', settings_about:'Tungkol',
+    sz_normal:'Normal', sz_large:'Malaki', sz_xlarge:'Napakalaki',
+    sign_out:'Mag-sign Out',
+    greeting_morning:'Magandang umaga', greeting_afternoon:'Magandang hapon', greeting_evening:'Magandang gabi',
+    toast_booked:'✓ Na-book na!', toast_cancelled:'Kanselado ang booking', toast_hk:'✓ Naisumite ang kahilingan!',
+    toast_maint:'✓ Naisumite!', toast_err_cat:'Pumili ng kategorya.', toast_err_desc:'Ilarawan ang problema.',
+  },
+};
+
+function t(key) {
+  const dict = I18N[State.lang] || I18N.en;
+  return dict[key] || I18N.en[key] || key;
+}
+
+/* ──────────────────────────────────────────
+   INIT
+────────────────────────────────────────── */
+function init() {
+  // Populate unit dropdown
+  const unitSel = document.getElementById('reg-unit');
+  UNITS.forEach(u => { unitSel.appendChild(Object.assign(document.createElement('option'), { value: u, textContent: `Unit ${u}` })); });
+
+  // Enter to login
+  ['li-user','li-pass'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+  });
+
+  // Load saved session
+  const savedSession = sessionStorage.getItem('ksl_user');
+  if (savedSession) {
+    try {
+      State.currentUser = JSON.parse(savedSession);
+      bootApp();
+    } catch(e) { /* ignore */ }
+  }
+
+  // Render maintenance categories now
+  renderMaintCategories();
+}
+
+/* ──────────────────────────────────────────
+   AUTH
+────────────────────────────────────────── */
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-reg').classList.toggle('active', !isLogin);
+  document.getElementById('form-login').style.display = isLogin ? '' : 'none';
+  document.getElementById('form-reg').style.display = isLogin ? 'none' : '';
+}
+
+function doLogin() {
+  const user = document.getElementById('li-user').value.trim().toLowerCase();
+  const pass = document.getElementById('li-pass').value;
+  const errEl = document.getElementById('login-err');
+
+  const record = State.userDB[user];
+  if (!record || record.password !== pass) {
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  State.currentUser = { username: user, name: record.name, unit: record.unit };
+  sessionStorage.setItem('ksl_user', JSON.stringify(State.currentUser));
+  bootApp();
+}
+
+function doRegister() {
+  const name  = document.getElementById('reg-name').value.trim();
+  const unit  = document.getElementById('reg-unit').value;
+  const user  = document.getElementById('reg-user').value.trim().toLowerCase();
+  const pass  = document.getElementById('reg-pass').value;
+  const errEl = document.getElementById('reg-err');
+
+  if (!name || !unit || !user || pass.length < 6) {
+    errEl.textContent = pass.length < 6 ? 'Password must be at least 6 characters.' : 'Please fill in all fields.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (State.userDB[user]) {
+    errEl.textContent = 'That username is already taken.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  State.userDB[user] = { password: pass, name, unit };
+  State.currentUser = { username: user, name, unit };
+  sessionStorage.setItem('ksl_user', JSON.stringify(State.currentUser));
+  bootApp();
+}
+
+function doLogout() {
+  State.currentUser = null;
+  sessionStorage.removeItem('ksl_user');
+  document.getElementById('topbar').classList.remove('show');
+  document.getElementById('bottomnav').classList.remove('show');
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-login').classList.add('active');
+  // Clear fields
+  ['li-user','li-pass'].forEach(id => document.getElementById(id).value = '');
+}
+
+function bootApp() {
+  updateSettingsPanel();
+  fetchWeather();
+  renderHome();
+  renderShuttle();
+  renderDining('all');
+  renderCalendar();
+  showScreen('home');
+  document.getElementById('topbar').classList.add('show');
+  document.getElementById('bottomnav').classList.add('show');
+  document.getElementById('screen-login').classList.remove('active');
+}
+
+/* ──────────────────────────────────────────
+   SCREEN ROUTING
+────────────────────────────────────────── */
+const SCREEN_META = {
+  home:        { title: () => 'Kingsley Living', sub: () => `Unit ${State.currentUser?.unit} · 926 S Kingsley Dr`, back: false },
+  shuttle:     { title: () => 'Shuttle Booking',  sub: () => 'Pickup: 926 S Kingsley Dr', back: true },
+  dining:      { title: () => 'Nearby Dining',    sub: () => 'Within 2 miles of Kingsley', back: true },
+  calendar:    { title: () => 'Activities',       sub: () => 'Community calendar', back: true },
+  housekeeping:{ title: () => 'Housekeeping',     sub: () => 'Request a cleaning service', back: true },
+  maintenance: { title: () => 'Maintenance',      sub: () => 'Report an issue', back: true },
+  settings:    { title: () => 'Settings',         sub: () => 'Preferences & account', back: true },
+};
+
+function showScreen(id) {
+  const meta = SCREEN_META[id];
+  if (!meta) return;
+
+  // Update top bar
+  document.getElementById('tb-title').textContent = meta.title();
+  document.getElementById('tb-sub').textContent = meta.sub();
+  const backBtn = document.getElementById('tb-back');
+  backBtn.classList.toggle('show', meta.back && id !== 'home');
+
+  // Hide all screens, show target
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+
+  // Update bottom nav
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  const navMap = { home:'home', shuttle:'shuttle', dining:'dining', calendar:'calendar', housekeeping:'housekeeping', settings:'settings' };
+  const navId = navMap[id];
+  if (navId) document.getElementById('bnav-' + navId)?.classList.add('active');
+
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+/* ──────────────────────────────────────────
+   HOME SCREEN
+────────────────────────────────────────── */
+function renderHome() {
+  if (!State.currentUser) return;
+  const firstName = State.currentUser.name.split(' ')[0];
+  const hour = new Date().getHours();
+  const greetKey = hour < 12 ? 'greeting_morning' : hour < 17 ? 'greeting_afternoon' : 'greeting_evening';
+  document.getElementById('hero-greeting').textContent = `${t(greetKey)}, ${firstName}!`;
+
+  const now = new Date();
+  document.getElementById('hero-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  document.getElementById('hero-unit').textContent = `Unit ${State.currentUser.unit}`;
+
+  // Today's events
+  const key = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+  const events = EVENTS_DATA[key] || [];
+  const container = document.getElementById('today-events');
+  if (events.length === 0) {
+    container.innerHTML = '<div class="no-events">No events scheduled for today.</div>';
+  } else {
+    container.innerHTML = events.map(ev => `
+      <div class="event-card">
+        <div class="event-time">${ev.time}</div>
+        <div>
+          <div class="event-name">${ev.name}</div>
+          <div class="event-loc">${ev.loc}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // i18n labels
+  applyI18n();
+}
+
+/* ──────────────────────────────────────────
+   WEATHER (Open-Meteo — no API key needed)
+────────────────────────────────────────── */
+async function fetchWeather() {
+  try {
+    // LA coordinates
+    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=34.056&longitude=-118.308&current_weather=true&temperature_unit=fahrenheit');
+    const data = await res.json();
+    const temp = Math.round(data.current_weather.temperature);
+    const codeMap = { 0:'Sunny ☀️', 1:'Mostly Clear 🌤️', 2:'Partly Cloudy ⛅', 3:'Overcast ☁️', 45:'Foggy 🌫️', 51:'Drizzle 🌦️', 61:'Rain 🌧️', 71:'Snow 🌨️', 95:'Thunderstorm ⛈️' };
+    const wc = data.current_weather.weathercode;
+    const cond = codeMap[wc] || codeMap[Math.floor(wc/10)*10] || 'Clear';
+    document.getElementById('weather-temp').textContent = `${temp}°F`;
+    document.getElementById('weather-cond').textContent = cond;
+  } catch(e) {
+    document.getElementById('weather-temp').textContent = '72°F';
+    document.getElementById('weather-cond').textContent = 'Partly Cloudy ⛅';
+  }
+}
+
+/* ──────────────────────────────────────────
+   SHUTTLE
+────────────────────────────────────────── */
+function renderShuttle() {
+  const container = document.getElementById('shuttle-routes');
+  container.innerHTML = SHUTTLE_ROUTES.map(r => {
+    const isBooked = State.bookings.some(b => b.routeId === r.id);
+    const seatsLeft = isBooked ? r.seats - 1 : r.seats;
+    return `
+      <div class="shuttle-route">
+        <div class="route-icon">${r.icon}</div>
+        <div class="route-info">
+          <div class="route-name">${r.name}</div>
+          <div class="route-detail">${r.detail}</div>
+          <div class="route-seats">${seatsLeft} seat${seatsLeft !== 1 ? 's' : ''} available</div>
+        </div>
+        <button class="book-btn ${isBooked ? 'booked' : ''}"
+          onclick="bookRoute('${r.id}')">
+          ${isBooked ? '✓ Booked' : 'Book'}
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  renderMyBookings();
+}
+
+function bookRoute(routeId) {
+  const route = SHUTTLE_ROUTES.find(r => r.id === routeId);
+  if (!route) return;
+
+  const already = State.bookings.find(b => b.routeId === routeId);
+  if (already) {
+    showToast('Already booked — see below.');
+    return;
+  }
+
+  const today = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  State.bookings.push({ routeId, routeName: route.name, time: route.time, date: today, icon: route.icon });
+  renderShuttle();
+  showToast(t('toast_booked'));
+}
+
+function cancelBooking(routeId) {
+  State.bookings = State.bookings.filter(b => b.routeId !== routeId);
+  renderShuttle();
+  showToast(t('toast_cancelled'));
+}
+
+function renderMyBookings() {
+  const container = document.getElementById('my-bookings');
+  if (State.bookings.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">🚌</div><div class="empty-text">No bookings yet</div><div class="empty-sub">Book a ride above to get started</div></div>';
+    return;
+  }
+  container.innerHTML = State.bookings.map(b => `
+    <div class="booking-card">
+      <div>
+        <div class="booking-name">${b.icon} ${b.routeName}</div>
+        <div class="booking-time">${b.date} · Departs ${b.time}</div>
+      </div>
+      <button class="cancel-btn" onclick="cancelBooking('${b.routeId}')">Cancel</button>
+    </div>
+  `).join('');
+}
+
+/* ──────────────────────────────────────────
+   DINING
+────────────────────────────────────────── */
+function renderDining(filter) {
+  State.diningFilter = filter;
+
+  // Filters
+  const filters = ['all', 'korean', 'american', 'mexican', 'chinese'];
+  const labels   = { all:'All', korean:'Korean', american:'American', mexican:'Mexican', chinese:'Chinese' };
+  document.getElementById('dining-filters').innerHTML = filters.map(f =>
+    `<button class="filter-pill ${f === filter ? 'active' : ''}" onclick="renderDining('${f}')">${labels[f]}</button>`
+  ).join('');
+
+  const filtered = filter === 'all' ? RESTAURANTS : RESTAURANTS.filter(r => r.category === filter);
+  document.getElementById('dining-list').innerHTML = filtered.map(r => `
+    <div class="rest-card" onclick="openRestModal(${r.id})">
+      <div class="rest-banner" style="background:${r.bg};">
+        <span>${r.emoji}</span>
+        <span class="rest-dist">${r.dist}</span>
+      </div>
+      <div class="rest-body">
+        <div class="rest-name">${r.name}</div>
+        <div class="rest-meta">
+          <span class="rest-rating">★ ${r.rating}</span>
+          <span class="rest-reviews">(${r.reviews.toLocaleString()})</span>
+          <span class="rest-price">${r.price}</span>
+          <span class="rest-hours">${r.hours}</span>
+        </div>
+        <div class="tags-row">${r.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openRestModal(id) {
+  const r = RESTAURANTS.find(x => x.id === id);
+  if (!r) return;
+
+  const menuHtml = r.menu.map(sec => `
+    <div style="margin-bottom:14px;">
+      <div class="menu-sec-title">${sec.section}</div>
+      ${sec.items.map(item => `
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">${item.name}</div>
+            <div class="menu-item-desc">${item.desc}</div>
+          </div>
+          <div class="menu-item-price">${item.price}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="rest-banner" style="background:${r.bg};height:100px;margin:-16px -20px 0;padding:0 20px;font-size:48px;border-radius:0;display:flex;align-items:center;justify-content:center;">
+      ${r.emoji}
+    </div>
+    <div style="margin-top:16px;">
+      <div class="modal-title">${r.name}</div>
+      <div class="modal-sub">★ ${r.rating} · ${r.price} · ${r.hours}</div>
+      <div class="tags-row" style="margin-bottom:16px;">${r.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+      <div class="menu-sec-title" style="margin-bottom:4px;">📍 ${r.address} · ${r.dist}</div>
+      <div class="menu-sec-title" style="margin-bottom:16px;">📞 ${r.phone}</div>
+      ${menuHtml}
+      <button class="directions-btn" onclick="openDirections('${r.address}')">🗺️ Get Directions</button>
+      <button class="close-sheet-btn" onclick="closeRestModal()">Close</button>
+    </div>
+  `;
+
+  document.getElementById('rest-modal').classList.add('open');
+}
+
+function openDirections(address) {
+  window.open(`https://maps.google.com/?q=${encodeURIComponent(address + ', Los Angeles, CA')}`);
+}
+
+function closeRestModal(e) {
+  if (!e || e.target === document.getElementById('rest-modal')) {
+    document.getElementById('rest-modal').classList.remove('open');
+  }
+}
+
+/* ──────────────────────────────────────────
+   CALENDAR
+────────────────────────────────────────── */
+const CAL_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CAL_DAYS   = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+function renderCalendar() {
+  const { calYear: y, calMonth: m } = State;
+  document.getElementById('cal-month-title').textContent = `${CAL_MONTHS[m]} ${y}`;
+  renderCalGrid();
+  renderCalEvents();
+}
+
+function renderCalGrid() {
+  const { calYear: y, calMonth: m, calSelectedDay: sel } = State;
+  const firstDay    = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const today       = new Date();
+  const todayKey    = `${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`;
+
+  let html = CAL_DAYS.map(d => `<div class="cal-dh">${d}</div>`).join('');
+  for (let i = 0; i < firstDay; i++) html += '<div class="cal-day empty"></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key     = `${y}-${m+1}-${d}`;
+    const isToday = key === todayKey;
+    const hasEv   = !!EVENTS_DATA[key];
+    const isSel   = sel === d;
+    let cls = 'cal-day';
+    if (isToday)           cls += ' today';
+    else if (hasEv)        cls += ' has-ev';
+    if (isSel && !isToday) cls += ' selected';
+    html += `<div class="${cls}" onclick="calSelectDay(${d})">${d}</div>`;
+  }
+
+  document.getElementById('cal-grid').innerHTML = html;
+}
+
+function renderCalEvents() {
+  const { calYear: y, calMonth: m, calSelectedDay: d } = State;
+  const key    = `${y}-${m+1}-${d}`;
+  const events = EVENTS_DATA[key] || [];
+
+  document.getElementById('cal-day-label').textContent = `${CAL_MONTHS[m]} ${d}`;
+
+  const list = document.getElementById('cal-events-list');
+  list.innerHTML = events.length === 0
+    ? '<div class="no-events">No events on this day.</div>'
+    : events.map(ev => `
+        <div class="event-card">
+          <div class="event-time">${ev.time}</div>
+          <div>
+            <div class="event-name">${ev.name}</div>
+            <div class="event-loc">${ev.loc}</div>
+          </div>
+        </div>
+      `).join('');
+}
+
+function calSelectDay(d) {
+  State.calSelectedDay = d;
+  renderCalGrid();    // just re-draws the grid with updated selection highlight
+  renderCalEvents();  // updates the events list below
+}
+
+function calMove(dir) {
+  State.calMonth += dir;
+  if (State.calMonth < 0)  { State.calMonth = 11; State.calYear--; }
+  if (State.calMonth > 11) { State.calMonth = 0;  State.calYear++; }
+  State.calSelectedDay = 1;
+  renderCalendar();
+}
+
+/* ──────────────────────────────────────────
+   HOUSEKEEPING
+────────────────────────────────────────── */
+function selectHKOpt(el, type) {
+  document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  State.hkSelected = type;
+}
+
+function submitHK() {
+  if (!State.hkSelected) { showToast('Please select a service type.'); return; }
+  showToast(t('toast_hk'));
+  document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('hk-notes').value = '';
+  State.hkSelected = null;
+  setTimeout(() => showScreen('home'), 600);
+}
+
+/* ──────────────────────────────────────────
+   MAINTENANCE
+────────────────────────────────────────── */
+function renderMaintCategories() {
+  document.getElementById('maint-categories').innerHTML = MAINT_CATEGORIES.map(cat => `
+    <div class="maint-cat" onclick="selectMaintCat(this,'${cat.id}')">
+      <div class="maint-cat-icon">${cat.icon}</div>
+      <div style="flex:1;">
+        <div class="maint-cat-name">${cat.name}</div>
+        <div class="maint-cat-desc">${cat.desc}</div>
+      </div>
+      <div class="check-ring">✓</div>
+    </div>
+  `).join('');
+  selectUrgency('normal');
+}
+
+function selectMaintCat(el, id) {
+  document.querySelectorAll('.maint-cat').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  State.maintCat = id;
+}
+
+function selectUrgency(level) {
+  State.urgency = level;
+  ['normal','urgent','emergency'].forEach(l => {
+    const btn = document.getElementById('urg-' + l);
+    btn.className = 'urgency-btn';
+    if (l === level) btn.classList.add('sel-' + l);
+  });
+}
+
+function handlePhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('photo-preview').src = ev.target.result;
+    document.getElementById('photo-preview').style.display = 'block';
+    document.getElementById('photo-zone').classList.add('has-photo');
+    document.getElementById('photo-icon').textContent = '✅';
+    document.getElementById('photo-hint').textContent = 'Photo attached';
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitMaintenance() {
+  if (!State.maintCat) { showToast(t('toast_err_cat')); return; }
+  const notes = document.getElementById('maint-notes').value.trim();
+  if (!notes) { showToast(t('toast_err_desc')); return; }
+
+  showToast(t('toast_maint'));
+
+  // Reset
+  document.querySelectorAll('.maint-cat').forEach(c => c.classList.remove('selected'));
+  document.getElementById('maint-notes').value = '';
+  document.getElementById('photo-preview').style.display = 'none';
+  document.getElementById('photo-zone').classList.remove('has-photo');
+  document.getElementById('photo-icon').textContent = '📷';
+  document.getElementById('photo-hint').textContent = 'Tap to attach a photo';
+  document.getElementById('photo-file').value = '';
+  State.maintCat = null;
+  selectUrgency('normal');
+
+  setTimeout(() => showScreen('home'), 600);
+}
+
+/* ──────────────────────────────────────────
+   SETTINGS
+────────────────────────────────────────── */
+function updateSettingsPanel() {
+  if (!State.currentUser) return;
+  document.getElementById('settings-name').textContent = State.currentUser.name;
+  document.getElementById('settings-unit').textContent = `Unit ${State.currentUser.unit}`;
+}
+
+function setTextSize(size) {
+  State.textSize = size;
+  document.documentElement.classList.remove('sz-lg','sz-xl');
+  if (size === 'lg') document.documentElement.classList.add('sz-lg');
+  if (size === 'xl') document.documentElement.classList.add('sz-xl');
+  ['normal','lg','xl'].forEach(s => {
+    document.getElementById('sz-' + s).classList.toggle('active', s === size);
+  });
+}
+
+function setLang(lang) {
+  State.lang = lang;
+  document.querySelectorAll('.lang-check').forEach(el => el.style.visibility = 'hidden');
+  const check = document.querySelector(`#lang-${lang} .lang-check`);
+  if (check) check.style.visibility = 'visible';
+  applyI18n();
+  renderHome();
+  showToast('✓');
+}
+
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+}
+
+/* ──────────────────────────────────────────
+   TOAST
+────────────────────────────────────────── */
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ──────────────────────────────────────────
+   BOOT
+────────────────────────────────────────── */
+init();
+</script>
+</body>
+</html>
