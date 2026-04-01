@@ -247,6 +247,7 @@ img { display: block; max-width: 100%; }
 .login-addr {
   font-size: var(--fs-sm);
   color: rgba(255,255,255,0.6);
+  white-space: nowrap;
 }
 
 .login-card {
@@ -964,7 +965,7 @@ img { display: block; max-width: 100%; }
       <div class="login-hero">
         <div class="login-logo-wrap">🏡</div>
         <h1 class="login-title">Kingsley<br>Senior Living</h1>
-        <p class="login-addr">926 S Kingsley Dr · Los Angeles, CA 90006</p>
+        <p class="login-addr">926 S Kingsley Dr &nbsp;·&nbsp; Los Angeles, CA 90006</p>
       </div>
       <div class="login-card">
         <div class="tab-bar">
@@ -1355,7 +1356,7 @@ img { display: block; max-width: 100%; }
 const State = {
   // Auth
   currentUser: null,
-  userDB: {},
+  userDB: { demo: { password: 'demo123', name: 'Margaret Johnson', unit: '101' } },
 
   // Preferences
   lang: 'en',
